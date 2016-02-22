@@ -16,7 +16,7 @@ Or read the [Getting Started](Getting-Started) wiki page
 
 ## More info
 
-- Current [Status] of dotnet cli and F#
+- Current [Status](Status) of dotnet cli and F#
 - [project.json](project.json) info about f# and project.json
 
 ## How to help
