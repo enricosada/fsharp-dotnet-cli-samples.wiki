@@ -12,11 +12,11 @@ and details useful for F#, if someone want to try it before the docs are updated
 1. Install .NET cli from http://dotnet.github.io/getting-started/
 2. The tutorial in http://dotnet.github.io/getting-started/ works, but `dotnet new` require the `--lang f#` argument
 
-Or read the [Getting Started](Getting-Started.md) wiki page
+Or read the [Getting Started](Getting-Started) wiki page
 
 ## More info
 
-- [project.json](project.json.md) info about f# and project.json
+- [project.json](project.json) info about f# and project.json
 
 ## How to help
 
