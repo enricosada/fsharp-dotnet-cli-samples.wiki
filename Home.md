@@ -1,20 +1,29 @@
-# F# samples using .NET CLI
+# F# and the .NET CLI working together.
 
-F# and the .NET CLI working together.
+The .NET cli it's language agnostic, so all tutorials should work with F# too.
 
-This wiki want to track current status, missing or not working features and workaround
+The .NET cli is in beta and development is in progress, F# support for NETCore and dotnet/cli too.
+
+This wiki want to track current status ( not working features and workarounds )
+and details useful for F#, if someone want to try it before the docs are updated
 
 ## How to
 
 1. Install .NET cli from http://dotnet.github.io/getting-started/
-2. The tutorial in http://dotnet.github.io/getting-started/ works, but `dotnet new` require an argument `--lang f#`
+2. The tutorial in http://dotnet.github.io/getting-started/ works, but `dotnet new` require the `--lang f#` argument
 
-An example:
+Or read the [Getting Started](Getting-Started.md) wiki page
 
-- `mkdir helloworld` , create a dir for the new app
-- `cd helloworld` 
-- `dotnet new --lang f#` , create in current directory a sample console app
-- `dotnet restore` , restore packages from nuget
-- `dotnet build` , build the project
-- `dotnet run arg0 arg1` , run the app
+## More info
 
+- [project.json](project.json.md) info about f# and project.json
+
+## How to help
+
+the dotnet/cli, fsharp and docs are all OSS
+
+- This wiki is public
+- The [dotnet/cli repo](https://github.com/dotnet/cli/) ( ref [F# support issue](https://github.com/dotnet/cli/issues/586) )
+- The [dotnet/cli website](https://github.com/dotnet/dotnet.github.io) and [.net core docs](https://github.com/dotnet/core-docs) 
+- The [visualfsharp repo](https://github.com/Microsoft/visualfsharp/) ( ref [How to help with building F# for the CoreCLR](https://github.com/Microsoft/visualfsharp/issues/688) )
+- This [repo](https://github.com/enricosada/fsharp-dotnet-cli-samples), to write samples

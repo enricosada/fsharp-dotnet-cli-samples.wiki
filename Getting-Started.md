@@ -1,0 +1,131 @@
+## Contents
+1. <a href="#binaries">Getting Binaries</a>
+1. <a href="#hello">&ldquo;Hello World!&rdquo;</a>
+1. <a href="#restoring">Restore dependencies</a>
+1. <a href="#runnig">Run it!</a>
+
+<a name="binaries" />
+## Getting .NET cli
+
+.NET cli can be found at [http://dotnet.github.io/getting-started/](http://dotnet.github.io/getting-started/).
+
+This binaries are the latest version (nightly) of .NET cli.
+
+**NOTE** Before install check if the latest binaries work with F#, otherwise download
+ the latest know good version
+
+Check if .NET cli works, running:
+
+```
+dotnet --version
+```
+
+The expected output (and exit code zero) is: 
+
+```
+.NET Command Line Tools (1.0.0-beta-001494)
+
+Product Information:
+ Version:     1.0.0-beta-001494
+ Commit Sha:  c7a9d1d63a
+
+Runtime Environment:
+ OS Name:     Windows
+ OS Version:  6.1.7601
+ OS Platform: Windows
+ Runtime Id:  win7-x64
+```
+
+<a name="hello" />
+## Hello World!
+
+The simplest way to create a new console app is to use the `dotnet new` command
+
+**NOTE** the `mkdir` and `cd` are needed because `dotnet new` create the project in the current directory
+
+```shell
+mkdir helloworld
+cd helloworld
+dotnet new --lang f#
+```
+
+If everything is ok:
+
+```
+Created new F# project in c:\helloworld.
+```
+
+This command will create in the current directory:
+
+- `Program.fs` the F# source file with main
+- `project.json` the project file
+- `NuGet.Config` list of nuget feeds
+
+<a name="restoring" />
+## Restore dependencies
+
+The project depends on the .NET BCL and FSharp.Core library.
+
+To download all dependancies, run:
+
+```
+dotnet restore
+```
+
+The expected output is:
+
+```
+log  : Restoring packages for c:\helloworld\project.json...
+info :   GET https://dotnet.myget.org/F/dotnet-core/api/v3/flatcontainer/microsoft.netcore.platforms/index.json
+info :   GET https://api.nuget.org/v3-flatcontainer/microsoft.netcore.platforms/index.json
+info :   OK https://dotnet.myget.org/F/dotnet-core/api/v3/flatcontainer/microsoft.netcore.platforms/index.json 561ms
+info :   GET https://www.myget.org/F/fsharp-daily/api/v3/flatcontainer/microsoft.netcore.platforms/index.json
+info :   OK https://api.nuget.org/v3-flatcontainer/microsoft.netcore.platforms/index.json 517ms
+info :   NotFound https://www.myget.org/F/fsharp-daily/api/v3/flatcontainer/microsoft.netcore.platforms/index.json 108ms
+info : Committing restore...
+log  : Restore completed in 34962ms.
+NuGet Config files used:
+    c:\helloworld\NuGet.Config
+    C:\Users\user\AppData\Roaming\NuGet\NuGet.Config
+Feeds used:
+    https://dotnet.myget.org/F/dotnet-core/api/v3/index.json
+    https://api.nuget.org/v3/index.json
+    https://www.myget.org/F/fsharp-daily/api/v3/index.json
+```
+
+This command will create in the project directory:
+
+- `project.lock.json`
+
+The `project.lock.json` contains the list of all packages/version needed by the project
+
+<a name="running" />
+## Run it!
+
+To **build and run** the console app, use the `dotnet run` command.
+The `dotnet run` build the project and, if successfull, run it passing it's arguments to 
+the console app
+
+```
+dotnet run arg1 arg2
+```
+
+If everything it's ok, the output is:
+
+```
+Compiling helloworld for DNXCore,Version=v5.0
+
+Compilation succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time elapsed 00:00:05.3219069
+
+
+Hello World!
+[|"arg1"; "arg2"|]
+```
+
+The first part is the build output
+
+The second part the console app execution output
