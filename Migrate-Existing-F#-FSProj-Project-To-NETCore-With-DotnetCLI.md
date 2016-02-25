@@ -1,0 +1,355 @@
+## Contents
+1. <a href="#fsproj_to_project_json">Convert existing fsproj to project.json</a>
+1. <a href="#test_project_net46">Create a test project to smoke check the library</a>
+1. <a href="#add_netcore_target">add NET Core framework</a>
+1. <a href="#fix_netcore_errors">Fix all build errors</a>
+1. <a href="#test_project_netcore">add NET Core framework to test project</a>
+1. <a href="#appveyor">add Appveyor build for .NET cli</a>
+
+This project use [Argu](github.com/fsprojects/Argu) as an example
+
+Other sources are:
+
+- [Argu .NET cli pr](https://github.com/fsprojects/Argu/pull/47)
+- [Suave .NET cli pr](https://github.com/SuaveIO/suave/pull/395)
+- [fsproject/FsSrGen](github.com/fsprojects/FsSrGen)
+
+<a name="fsproj_to_project_json" />
+## Convert existing fsproj to project.json
+
+The `project.json` it's parallel to .fsproj, you can add it without changing the `fsproj`
+
+#### Create the project.json is the same directory of fsproj
+
+1. cd in the `fsproj` directory
+1. exec `dotnet new --lang f#` to create a new project with `project.json` ( [10c2bcf](https://github.com/enricosada/Argu/commit/10c2bcfa3e284222761dbd63c0f893cdf65fc852) )
+   
+   Expected:
+   ```
+   Created new F# project in d:\github\Argu\src\Argu.
+   ```
+
+1. Remove the generated file `Program.fs` (the main of console app) ( [10c2bcf](https://github.com/enricosada/Argu/commit/b04919104d471d750bedb7fd7a22b85bd8d2119d) )
+
+   Remove also the `"Program.fs",` from the property `compileFiles` in `project.json` 
+
+   The useful files are:
+
+   - `Nuget.config` contains the dev nuget feed of .NET cli and F#
+   - `project.json` the project file, like the old `.fsproj`
+
+1. If it's a library, remove the `"emitEntryPoint": true` from `project.json` ( [4eddc87](https://github.com/enricosada/Argu/commit/4eddc8761ad90c173a84dda77efb38e9ce8bc0a7) )
+
+   The `emitEntryPoint` property specify if a project is a console app (`true`) or a library (`false` or not specified)
+
+#### Add the source files in `project.json`
+
+Add all the files from fsproj inside the `compileFiles` property in `project.json` ( [e18c803](https://github.com/enricosada/Argu/commit/e18c8033cd0943723a8c8fd768846e9b6336bb85) )
+
+The source files are these with xml element `<Compile />` 
+
+```xml
+<Compile Include="Utils.fs" />
+```
+   
+to property `compileFiles` in `project.json`
+   
+```
+"Utils.fs",
+```
+
+**TIP** If a file has `\\` in path, use `/` instead, less problem with escaping json
+**NOTE** All path are relative to `project.json`, like msbuild .fsproj
+**NOTE** The `<Link>` msbuild property is not supported by `project.json`, it use the file system tree, ignore it
+
+#### Add the references
+
+Let's add back the .NET 4.6 references
+
+1. Cut the `dependencies` property inside project.json, but save it somewhere, it's useful in after ( [1f7426c](https://github.com/enricosada/Argu/commit/1f7426c36c1d0d1989d745a5d7701505334c5e7d) )
+
+   ```json
+   "dependencies": {
+       "Microsoft.FSharp.Core.netcore": "1.0.0-alpha-151221",
+       "NETStandard.Library": "1.0.0-rc2-23811"
+   },
+   ```
+   
+   NOTE: `project.json` doesnt support comments
+   
+1. In `project.json` rename the `dnxcore50` inside `frameworks` to `net46` ( [8fad2fa](https://github.com/enricosada/Argu/commit/8fad2fabd79a332a6d9439ac3ac803d5b29a09f6) )
+
+   Now `frameworks` is
+   
+   ```json
+   "frameworks": {
+       "net46": { }
+   }
+   ```
+
+1. Add all framework (GAC) reference of the `.fsproj` to `project.json` ( [8754e3c](https://github.com/enricosada/Argu/commit/8754e3ca5d83af270b8b3ea592d15469d89af39e) )
+
+   Only framework assemblies (no nugets)
+   Except `mscorlib`, `FSharp.Core`, add all `<Reference />` to `frameworkAssemblies` under `net46`
+
+   An example:
+   
+   From
+   
+   ```xml
+   <Reference Include="System" />
+   <Reference Include="System.Core" />
+   <Reference Include="System.Xml" />
+   ```
+   
+   To
+   
+   ```json
+   "net46": { 
+       "frameworkAssemblies": {
+           "System": "",
+           "System.Core": "",
+           "System.Xml": ""
+       }
+   }
+   ```
+   
+1. Add FSharp.Core and nuget packages ( [ab9efdd](https://github.com/enricosada/Argu/commit/ab9efdd24a3324ad07cfe08402856fcdd3e8968f) )
+
+   This example use the `FSharp.Core`  nuget package, not the GAC version
+   You can use the GAC version inside `frameworkAssemblies`, but it's better use the nuget package
+   
+   Add a `dependency` property under `net46` with all packages **and version**
+
+   An example:
+   
+   ```json
+   "net46": { 
+       "dependencies": {
+           "FSharp.Core": "4.0.0.1"
+       },
+       "frameworkAssemblies": {
+   ```
+   
+   Add also the used nuget packages
+
+   **NOTE** the order of properties or packages doesnt matter, but specific version yes
+   **TIP** the `fsproj` or nuget `packages.config` or `paket.lock` contains the exact version used
+
+1. The .NET 4.6 version is ready, build it!
+
+   - `cd` in the project directory
+   - `dotnet restore` should restore all packages
+     
+     Expected output (and exit code 0):
+     
+     ```
+     log  : Restoring packages for d:\github\Argu\src\Argu\project.json...
+     info : Committing restore...
+     log  : Restore completed in 1392ms.
+     NuGet Config files used:
+          d:\github\Argu\src\Argu\NuGet.Config
+          C:\Users\E.SADA\AppData\Roaming\NuGet\NuGet.Config
+     Feeds used:
+         https://dotnet.myget.org/F/dotnet-core/api/v3/index.json
+         https://api.nuget.org/v3/index.json
+         https://www.myget.org/F/fsharp-daily/api/v3/index.json
+    ```
+   
+   - `dotnet build` to create the project
+   
+     Expected output (and exit code 0):
+     
+     ```
+     Compiling Argu for .NETFramework,Version=v4.6
+
+     Compilation succeeded.
+         0 Warning(s)
+         0 Error(s)
+
+     Time elapsed 00:00:13.6352964
+     ```
+     
+   - add ignore of `project.lock.json` (in .gitignore), it should never go inside repository ( [ac92d72](https://github.com/enricosada/Argu/commit/ac92d726bbb9f55f4255f8b62e119b3a29e232b8) )
+     
+   - Check if file `<projectdir>/bin/Debug/net46/<projectdirname>.dll` exists
+   
+     **NOTE** the name of assembly is always the name of directory with a `project.json` project
+     **TIP** if you want to change the name, create a dir with the new name and reference files with relative path in `project.json`
+
+<a name="test_project_net46" />
+## Create a test project to smoke check the library
+
+Let's create a test project to smoke test the library.
+It's not the full suite of test, only to check it's working
+
+**TIP** It's possibile to move it in another directory (like `<root>/test` ) when the migration is done
+**TIP** You can use also `dotnet test` with `xunit`, see the page [dotnet-test](TODO)
+
+1. Create in the parent directory a new directory `<projectname>.Dotnetcli.Tests`
+1. `cd` inside that directory
+1. `dotnet new --lang f#` to create the project ( [28c178f](https://github.com/enricosada/Argu/commit/28c178f2711e198bf77617714cde2af0bd0d652d) )
+1. remove `dependencies` and change framework to `net46`
+1. Add a project reference to the project ( [9bc9161](https://github.com/enricosada/Argu/commit/9bc9161d5439196408a4c89591d0ae4d85e6769d) )
+
+   In the `project.json` of test project, add the reference to project (in the example is `Argu`)
+   
+   ```json
+   "frameworks": {
+       "net46" : { 
+           "dependencies": {
+               "Argu":  { "version": "1.0.0", "type": "build" }
+           },
+           "frameworkAssemblies": {
+               "System": "",
+               "System.Core": "",
+           }
+       }
+   }
+   ```
+1. Build it!
+   
+   - in the test project directory
+   - `dotnet restore`
+   - `dotnet build`
+   
+     The expected output ( see the `Argu` project is rebuilt if needed ):
+     
+     ```
+     Project Argu (.NETFramework,Version=v4.6) was previously compiled. Skipping compilation.
+     Compiling Argu.Dotnetcli.Tests for .NETFramework,Version=v4.6
+
+     Compilation succeeded.
+        0 Warning(s)
+        0 Error(s)
+
+     Time elapsed 00:00:05.3692070
+     ```
+   - Run it! with some arguments `a` and `b`
+   
+     The built binary is in the `bin/<configuration>/<framework>/<os>/<projectname>.exe`
+
+     Execute:
+   
+     `.\bin\Debug\net46\win7-x64\Argu.Dotnetcli.Tests.exe a b`
+    
+     Output:
+     
+     ```
+     Hello World!
+     [|"a"; "b"|]
+     ```
+   
+   - Add your specific tests ( [72b7e57](https://github.com/enricosada/Argu/commit/72b7e5742ce428fe6c25801f04e24be8d1f4fbc0) )
+   - Build and run the test project to check it's working
+
+<a name="add_netcore_target" />
+## add NET Core framework
+
+1. Move back to the project directory
+1. Add to the project `project.json` the .NET Core framework (`dnxcore50` alias) ( [627ffce](https://github.com/enricosada/Argu/commit/627ffcec91a5f26325bdca28f123dc6565ff8b40) )
+   
+   In `frameworks` the `dnxcore50` and the `dependencies` saved in the first step
+   If you lost the `dependencies`, create a `dotnet new --lang f#` somewhere and copy the dependencies
+   
+   ```json
+   "frameworks": {
+       "dnxcore50": {
+           "dependencies": {
+               "Microsoft.FSharp.Core.netcore": "1.0.0-alpha-151221",
+               "NETStandard.Library": "1.0.0-rc2-23811"
+            },
+        },
+        "net46": { 
+   ```
+1. Copy the `net46` nuget dependencies in the `dependancies` node
+
+   **NOTE** it's ok the FSharp.Core package name is different
+   **TIP** if a package doesnt support netcore, maybe there is a dev built package, ask package team
+   **TIP** You can add additional nuget feeds inside `Nuget.config`
+   
+1. The `project.json` is changed, so redo `dotnet restore`
+1. Now when can try to build it, do `dotnet build` to build all configuration
+
+   **TIP** `dotnet build` build all frameworks
+   **TIP** to build only `dnxcore50` use `--framework`, like `dotnet build --framework dnxcore50`
+
+1. Now the build should fail with errors, it's ok
+
+   - maybe some reference are missing (for example `System.Xml` is not in standard library anymore)
+   - .NET Desktop <-> .NET Core differences
+
+<a name="fix_netcore_errors" />
+## Fix all build errors
+
+See more info in the [Migration-NETCore-Common-Issues](TODO)
+
+1. Fix all missing packages
+
+   You can check all packages used in `project.json.lock`
+
+   - add packages in the `dependancies` under `dnxcore50` in `project.json`
+   - `dotnet restore` required because `project.json` changed
+   - `dotnet build`
+   - GOTO 10
+
+   **TIP** version suffix is usually the same of `NETStandard.Library`, so in this example is `-rc2-23811`
+
+   **NOTE** check the `dotnet restore` output
+   
+      For example i added `"System.Xml.XmlDocument": "4.0.0-rc2-23811"`, but got the warning
+      
+      ```
+      warn : Dependency specified was System.Xml.XmlDocument (>= 4.0.0-rc2-23811) but 
+      ended up with System.Xml.XmlDocument 4.0.1-rc2-23811.
+      ```
+      
+      That mean you can change the version inside `project.json` to `4.0.1-rc2-23811` directly
+
+1. Fix all code errors
+
+   **NOTE** You can use compiler directive `DNXCORE50` to `#if` the code
+   **NOTE** each framework define an upper case alias, so `net46` define `NET46` compiler directive
+   
+   If you change only the source files (.fs), you can do `dotnet build` only
+   
+   For big missing features, it's easier to #ifdef out the not supported code
+
+   ```fsharp
+   #if DNXCORE50
+      //netcore
+   #else
+      //else
+   #endif
+   ```
+   
+   **TIP** F# 4.0 syntax help `#if !DNXCORE50`
+
+1. If there strange errors, f# netcore is beta, so submit a bug report in the [Microsoft/visualfshar repo](https://github.com/Microsoft/visualfsharp/issues)
+
+<a name="test_project_netcore" />
+## add NET Core framework to test project
+
+1. Add `dnxcore50` framework and `dependancies` ( [39f0a3a](https://github.com/fsprojects/Argu/commit/39f0a3ab30599ee4adf7ef2ad57157f3be937d45) )
+
+   ```json
+       "frameworks": {
+           "dnxcore50" : { 
+               "dependencies": {
+                   "Argu":  { "version": "1.0.0", "type": "build" }
+               },
+           },
+           "net46" : { 
+   ```
+
+1. `cd` in test project directory
+1. `dotnet restore`
+1. `dotnet build` to check it's ok (it's not needed because `dotnet run` build too)
+1. `dotnet run --framework dnxcore50 -- a b` run with arguments `a` `b`
+
+<a name="#appveyor" />
+## Add Appveyor build for .NET cli
+
+See https://github.com/enricosada/fsharp-dotnet-cli-samples/blob/master/appveyor.yml for a working version 
+
+the script download an install the binaries in a subdirectory `.dotnet`, and add it to `PATH`
