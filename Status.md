@@ -14,8 +14,8 @@ works, the `lkg` should
 
 | Alias      | Windows | Mac OS X	 | Ubuntu 14.04 |
 |------------|---------|-------------|--------------| 
-| **latest** | OK      | Unknown     | Unknown      |
-| **lkg**    | OK      | Unknown     | Unknown      |
+| **latest** | OK      | KO          | KO           |
+| **lkg**    | OK      | KO          | KO           |
 
 
 ## Common issues
@@ -29,8 +29,11 @@ works, the `lkg` should
 
 ### Known Mac OS X issues
 
+- `dotnet build` doesnt work, access error ( ref [dotnet/cli#1405](https://github.com/dotnet/cli/issues/1405) )
+
 ### Known Ubuntu issues
 
+- `dotnet build` doesnt work, access error
 
 ## How to download a specific .NET CLI version
  
