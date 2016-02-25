@@ -75,7 +75,7 @@ Let's add back the .NET 4.6 references
    },
    ```
    
-   NOTE: `project.json` doesnt support comments
+   **NOTE** `project.json` doesnt support comments
    
 1. In `project.json` rename the `dnxcore50` inside `frameworks` to `net46` ( [8fad2fa](https://github.com/enricosada/Argu/commit/8fad2fabd79a332a6d9439ac3ac803d5b29a09f6) )
 
