@@ -59,7 +59,9 @@ to property `compileFiles` in `project.json`
 ```
 
 **TIP** If a file has `\\` in path, use `/` instead, less problem with escaping json
+
 **NOTE** All path are relative to `project.json`, like msbuild .fsproj
+
 **NOTE** The `<Link>` msbuild property is not supported by `project.json`, it use the file system tree, ignore it
 
 #### Add the references
