@@ -16,7 +16,7 @@ Or read the [Getting Started](Getting-Started) wiki page
 
 ## How to migrate an existing fsproj project to .NET Core using .NET cli 
 
-See [Migration guide](Migrate-fsproj-To-.NET-CLI.md)
+See [Migration guide](Migrate-fsproj-To-.NET-CLI)
 
 After a project is built with .NET CLI, it's possibile to add built .NET Core assemblies to an 
 existing nuget package, to support .NET Core
