@@ -6,6 +6,16 @@
 1. <a href="#test_project_netcore">add NET Core framework to test project</a>
 1. <a href="#appveyor">add Appveyor build for .NET cli</a>
 
+## Summary
+
+The idea is to:
+
+- convert fsproj to .NET CLI and `project.json`
+- build the project with .NET CLI using framework .NET 4.6 
+- create a smoke test to check .NET 4.6 works
+- add .NET Core (`dnxcore50`) framework
+- fix errors and recheck with same test project
+
 This project use [Argu](github.com/fsprojects/Argu) as an example
 
 Other sources are:
