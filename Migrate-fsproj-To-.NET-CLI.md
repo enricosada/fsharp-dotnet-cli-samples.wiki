@@ -29,7 +29,7 @@ The `project.json` it's parallel to .fsproj, you can add it without changing the
    Created new F# project in d:\github\Argu\src\Argu.
    ```
 
-1. Remove the generated file `Program.fs` (the main of console app) ( [10c2bcf](https://github.com/enricosada/Argu/commit/b04919104d471d750bedb7fd7a22b85bd8d2119d) )
+1. Remove the generated file `Program.fs` (the main of console app) ( [b049191](https://github.com/enricosada/Argu/commit/b04919104d471d750bedb7fd7a22b85bd8d2119d) )
 
    Remove also the `"Program.fs",` from the property `compileFiles` in `project.json` 
 
@@ -58,11 +58,9 @@ to property `compileFiles` in `project.json`
 "Utils.fs",
 ```
 
-**TIP** If a file has `\\` in path, use `/` instead, less problem with escaping json
-
-**NOTE** All path are relative to `project.json`, like msbuild .fsproj
-
-**NOTE** The `<Link>` msbuild property is not supported by `project.json`, it use the file system tree, ignore it
+**TIP** If a file has `\\` in path, use `/` instead, less problem with escaping json  
+**NOTE** All path are relative to `project.json`, like msbuild .fsproj  
+**NOTE** The `<Link>` msbuild property is not supported by `project.json`, it use the file system tree, ignore it  
 
 #### Add the references
 
@@ -135,8 +133,8 @@ Let's add back the .NET 4.6 references
    
    Add also the used nuget packages
 
-   **NOTE** the order of properties or packages doesnt matter, but specific version yes
-   **TIP** the `fsproj` or nuget `packages.config` or `paket.lock` contains the exact version used
+   **NOTE** the order of properties or packages doesnt matter, but specific version yes  
+   **TIP** the `fsproj` or nuget `packages.config` or `paket.lock` contains the exact version used  
 
 1. The .NET 4.6 version is ready, build it!
 
@@ -176,17 +174,17 @@ Let's add back the .NET 4.6 references
      
    - Check if file `<projectdir>/bin/Debug/net46/<projectdirname>.dll` exists
    
-     **NOTE** the name of assembly is always the name of directory with a `project.json` project
-     **TIP** if you want to change the name, create a dir with the new name and reference files with relative path in `project.json`
+     **NOTE** the name of assembly is always the name of directory with a `project.json` project  
+     **TIP** if you want to change the name, create a dir with the new name and reference files with relative path in `project.json`  
 
 <a name="test_project_net46" />
 ## Create a test project to smoke check the library
 
-Let's create a test project to smoke test the library.
+Let's create a test project to smoke test the library.  
 It's not the full suite of test, only to check it's working
 
-**TIP** It's possibile to move it in another directory (like `<root>/test` ) when the migration is done
-**TIP** You can use also `dotnet test` with `xunit`, see the page [dotnet-test](TODO)
+**TIP** It's possibile to move it in another directory (like `<root>/test` ) when the migration is done  
+**TIP** You can use also `dotnet test` with `xunit`, see the page [dotnet-test](TODO)  
 
 1. Create in the parent directory a new directory `<projectname>.Dotnetcli.Tests`
 1. `cd` inside that directory
@@ -251,8 +249,8 @@ It's not the full suite of test, only to check it's working
 1. Move back to the project directory
 1. Add to the project `project.json` the .NET Core framework (`dnxcore50` alias) ( [627ffce](https://github.com/enricosada/Argu/commit/627ffcec91a5f26325bdca28f123dc6565ff8b40) )
    
-   In `frameworks` the `dnxcore50` and the `dependencies` saved in the first step
-   If you lost the `dependencies`, create a `dotnet new --lang f#` somewhere and copy the dependencies
+   In `frameworks` the `dnxcore50` and the `dependencies` saved in the first step  
+   If you lost the `dependencies`, create a `dotnet new --lang f#` somewhere and copy the dependencies  
    
    ```json
    "frameworks": {
@@ -273,8 +271,8 @@ It's not the full suite of test, only to check it's working
 1. The `project.json` is changed, so redo `dotnet restore`
 1. Now when can try to build it, do `dotnet build` to build all configuration
 
-   **TIP** `dotnet build` build all frameworks
-   **TIP** to build only `dnxcore50` use `--framework`, like `dotnet build --framework dnxcore50`
+   **TIP** `dotnet build` build all frameworks  
+   **TIP** to build only `dnxcore50` use `--framework`, like `dotnet build --framework dnxcore50`  
 
 1. Now the build should fail with errors, it's ok
 
@@ -295,9 +293,8 @@ See more info in the [Migration-NETCore-Common-Issues](TODO)
    - `dotnet build`
    - GOTO 10
 
-   **TIP** version suffix is usually the same of `NETStandard.Library`, so in this example is `-rc2-23811`
-
-   **NOTE** check the `dotnet restore` output
+   **TIP** version suffix is usually the same of `NETStandard.Library`, so in this example is `-rc2-23811`  
+   **NOTE** check the `dotnet restore` output  
    
       For example i added `"System.Xml.XmlDocument": "4.0.0-rc2-23811"`, but got the warning
       
@@ -310,9 +307,9 @@ See more info in the [Migration-NETCore-Common-Issues](TODO)
 
 1. Fix all code errors
 
-   **NOTE** You can use compiler directive `DNXCORE50` to `#if` the code
-   **NOTE** each framework define an upper case alias, so `net46` define `NET46` compiler directive
-   
+   **NOTE** You can use compiler directive `DNXCORE50` to `#if` the code  
+   **NOTE** each framework define an upper case alias, so `net46` define `NET46` compiler directive  
+ 
    If you change only the source files (.fs), you can do `dotnet build` only
    
    For big missing features, it's easier to #ifdef out the not supported code
