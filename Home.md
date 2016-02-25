@@ -7,6 +7,14 @@ The .NET cli is in beta and development is in progress, F# support for NETCore a
 This wiki want to track current status ( not working features and workarounds )
 and details useful for F#, if someone want to try it before the docs are updated
 
+## Current status of F# and .NET CLI
+
+| Windows | Mac OSX | Ubuntu |
+|---------|---------|--------|
+| OK      | KO      | KO     |
+
+more info about [Current Status](Status) of .NET CLI and F#
+
 ## How to start with .NET CLI
 
 1. Install .NET cli from http://dotnet.github.io/getting-started/
@@ -23,7 +31,6 @@ existing nuget package, to support .NET Core
 
 ## More info
 
-- Current [Status](Status) of dotnet cli and F#
 - [project.json](project.json) info about f# and project.json
 
 ## How to help
