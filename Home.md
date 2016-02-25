@@ -7,12 +7,19 @@ The .NET cli is in beta and development is in progress, F# support for NETCore a
 This wiki want to track current status ( not working features and workarounds )
 and details useful for F#, if someone want to try it before the docs are updated
 
-## How to
+## How to start with .NET CLI
 
 1. Install .NET cli from http://dotnet.github.io/getting-started/
 2. The tutorial in http://dotnet.github.io/getting-started/ works, but `dotnet new` require the `--lang f#` argument
 
 Or read the [Getting Started](Getting-Started) wiki page
+
+## How to migrate an existing fsproj project to .NET Core using .NET cli 
+
+See [Migration guide](Migrate-fsproj-To-.NET-CLI.md)
+
+After a project is built with .NET CLI, it's possibile to add built .NET Core assemblies to an 
+existing nuget package, to support .NET Core
 
 ## More info
 
