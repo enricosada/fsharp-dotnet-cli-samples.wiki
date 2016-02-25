@@ -31,6 +31,7 @@ existing nuget package, to support .NET Core
 
 ## More info
 
+- [Sample projects](Sample-Projects) of repository https://github.com/enricosada/fsharp-dotnet-cli-samples
 - [project.json](project.json) info about f# and project.json
 
 ## How to help
