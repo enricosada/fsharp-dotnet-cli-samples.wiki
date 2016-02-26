@@ -5,16 +5,14 @@
 1. <a href="#runnig">Run it!</a>
 
 <a name="binaries" />
-## Getting .NET cli
+## Install the .NET CLI
 
-.NET cli can be found at [http://dotnet.github.io/getting-started/](http://dotnet.github.io/getting-started/).
+Install the .NET CLI from [http://dotnet.github.io/getting-started/](http://dotnet.github.io/getting-started/). This will install the latest version (nightly).
 
-This binaries are the latest version (nightly) of .NET cli.
+**NOTE** Before you install, check if the latest binaries work with F#. Otherwise, download
+ the last-known-good version.
 
-**NOTE** Before install check if the latest binaries work with F#, otherwise download
- the latest know good version
-
-Check if .NET cli works, running:
+After you install the tools, check if the .NET CLI works, by running:
 
 ```
 dotnet --version
@@ -39,9 +37,9 @@ Runtime Environment:
 <a name="hello" />
 ## Hello World!
 
-The simplest way to create a new console app is to use the `dotnet new` command
+The simplest way to create a new F# console app for .NET Core is to use the `dotnet new` command.
 
-**NOTE** the `mkdir` and `cd` are needed because `dotnet new` create the project in the current directory
+**NOTE** The `mkdir` and `cd` are needed because `dotnet new` creates the project in the current directory.
 
 ```shell
 mkdir helloworld
@@ -49,24 +47,24 @@ cd helloworld
 dotnet new --lang f#
 ```
 
-If everything is ok:
+If everything is okay, you should see:
 
 ```
 Created new F# project in c:\helloworld.
 ```
 
-This command will create in the current directory:
+The `dotnet new --lang f#` command creates the following in the current directory:
 
 - `Program.fs` the F# source file with main
 - `project.json` the project file
-- `NuGet.Config` list of nuget feeds
+- `NuGet.Config` list of Nuget feeds.
 
 <a name="restoring" />
 ## Restore dependencies
 
-The project depends on the .NET BCL and FSharp.Core library.
+The project depends on the .NET Standard Library and FSharp.Core library. Before you can run the app, you need to restore all of the project's dependencies.
 
-To download all dependancies, run:
+To download these dependencies, run:
 
 ```
 dotnet restore
@@ -103,14 +101,13 @@ The `project.lock.json` contains the list of all packages/version needed by the 
 ## Run it!
 
 To **build and run** the console app, use the `dotnet run` command.
-The `dotnet run` build the project and, if successfull, run it passing it's arguments to 
-the console app
+The `dotnet run` command builds the project, and if successful, runs it with the command line arguments passed to `dotnet run`.
 
 ```
 dotnet run arg1 arg2
 ```
 
-If everything it's ok, the output is:
+If everything it's okay, the output should be:
 
 ```
 Compiling helloworld for DNXCore,Version=v5.0
@@ -126,6 +123,4 @@ Hello World!
 [|"arg1"; "arg2"|]
 ```
 
-The first part is the build output
-
-The second part the console app execution output
+The first part is the build output. The second part the console app execution output.
