@@ -1,7 +1,7 @@
 ## Contents
-1. <a href="#binaries">Getting Binaries</a>
+1. <a href="#binaries">Install the .NET CLI</a>
 1. <a href="#hello">&ldquo;Hello World!&rdquo;</a>
-1. <a href="#restoring">Restore dependencies</a>
+1. <a href="#restoring">Restore Dependencies</a>
 1. <a href="#runnig">Run it!</a>
 
 <a name="binaries" />
@@ -60,7 +60,7 @@ The `dotnet new --lang f#` command creates the following in the current director
 - `NuGet.Config` list of Nuget feeds.
 
 <a name="restoring" />
-## Restore dependencies
+## Restore Dependencies
 
 The project depends on the .NET Standard Library and FSharp.Core library. Before you can run the app, you need to restore all of the project's dependencies.
 
@@ -124,3 +124,5 @@ Hello World!
 ```
 
 The first part is the build output. The second part the console app execution output.
+
+**NOTE** On OS X, there is a [known issue](https://github.com/dotnet/cli/issues/1405) which will cause an error (`Access to the path '/usr/local/share/dotnet/bin' is denied.`) and cause `dotnet run` to fail. Should be fixed soon.
