@@ -33,11 +33,15 @@ works, the `lkg` should
 
 - `dotnet build` error "FS0193: Access to the path '/usr/local/share/dotnet/bin' is denied" ( ref [dotnet/cli#1405](https://github.com/dotnet/cli/issues/1405) )
    - `WORKAROUND` update fsc.exe (and assemblies) with latest development version
-      - download updated fsc.exe from [https://github.com/enricosada/fsharp-dotnet-cli-samples/workarounds/1/osx.10.10-x64.zip](https://github.com/enricosada/fsharp-dotnet-cli-samples/raw/master/workarounds/1/osx.10.10-x64.zip)
-      - unzip in dotnet cli binaries directory ( `tar -xvf "osx.10.10-x64.zip" -C /usr/local/share/dotnet/cli/bin/` )
+      ```
+      sudo curl -L -s https://github.com/enricosada/fsharp-dotnet-cli-samples/raw/master/workarounds/1/osx.10.10-x64.zip | tar xvf - -C /usr/local/share/dotnet/cli/bin/
+      ```
 
 - `dotnet restore` error "Too many open files"
-   - `FIX` increment file handle limit: `ulimit -n 1024`
+   - `FIX` increment file handle limit: 
+      ```
+      ulimit -n 1024
+      ```
 
 <a name="ubuntu-issues" />
 ### Known Ubuntu issues
