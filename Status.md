@@ -12,10 +12,10 @@ works, the `lkg` should
 
 `lkg` is version `1.0.0.001494`
 
-| Alias      | Windows | Mac OS X	 | Ubuntu 14.04 |
-|------------|---------|-------------|--------------| 
-| **latest** | OK      | KO          | KO           |
-| **lkg**    | OK      | KO          | KO           |
+| Alias      | Windows | Mac OS X	            | Ubuntu 14.04 |
+|------------|---------|------------------------|--------------| 
+| **latest** | OK      | KO                     | KO           |
+| **lkg**    | OK      | OK (with <a href="#osx-issues">WORKAROUNDS</a>)  | KO           |
 
 
 ## Common issues
@@ -25,15 +25,24 @@ works, the `lkg` should
     - workaround: none
     - affect: `lkg`, `latest`
 
+<a name="win-issues" />
 ### Known Windows issues
 
+<a name="osx-issues" />
 ### Known Mac OS X issues
 
-- `dotnet build` doesnt work, access error ( ref [dotnet/cli#1405](https://github.com/dotnet/cli/issues/1405) )
+- `dotnet build` error "FS0193: Access to the path '/usr/local/share/dotnet/bin' is denied" ( ref [dotnet/cli#1405](https://github.com/dotnet/cli/issues/1405) )
+   - `WORKAROUND` update fsc.exe (and assemblies) with latest development version
+      - download updated fsc.exe from [https://github.com/enricosada/fsharp-dotnet-cli-samples/workarounds/1/osx.10.10-x64.zip](https://github.com/enricosada/fsharp-dotnet-cli-samples/raw/master/workarounds/1/osx.10.10-x64.zip)
+      - unzip in dotnet cli binaries directory ( `tar -xvf "osx.10.10-x64.zip" -C /usr/local/share/dotnet/cli/bin/` )
 
+- `dotnet restore` error "Too many open files"
+   - `FIX` increment file handle limit: `ulimit -n 1024`
+
+<a name="ubuntu-issues" />
 ### Known Ubuntu issues
 
-- `dotnet build` doesnt work, access error
+- `dotnet build` doesnt work, `error FS0193: Access to the path '/usr/local/share/dotnet/bin' is denied`
 
 ## How to download a specific .NET CLI version
  
