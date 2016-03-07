@@ -125,4 +125,4 @@ Hello World!
 
 The first part is the build output. The second part the console app execution output.
 
-**NOTE** On OS X, there is a [known issue](https://github.com/dotnet/cli/issues/1405) which will cause an error (`Access to the path '/usr/local/share/dotnet/bin' is denied.`) and cause `dotnet run` to fail. Should be fixed soon.
+**NOTE** On OS X and Linux, there is a [known issue](https://github.com/dotnet/cli/issues/1405) which will cause an error (`Access to the path '/usr/local/share/dotnet/bin' is denied.`) and cause `dotnet run` to fail. [See the Status page for a workaround on OS X.](https://github.com/enricosada/fsharp-dotnet-cli-samples/wiki/Status)
