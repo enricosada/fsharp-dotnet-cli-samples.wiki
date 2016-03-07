@@ -9,9 +9,11 @@ and details useful for F#, if someone want to try it before the docs are updated
 
 ## Current status of F# and .NET CLI
 
+Last know good version:
+
 | Windows | Mac OSX | Ubuntu |
 |---------|---------|--------|
-| OK      | KO      | KO     |
+| OK      | OK      | KO     |
 
 more info about [Current Status](Status) of .NET CLI and F#
 
