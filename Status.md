@@ -24,6 +24,11 @@ works, the `lkg` should
     - why: portable pdb support is in progress in F#
     - workaround: none
     - affect: `lkg`, `latest`
+    
+- `dotnet build` fails with `error FS0078: Unable to find the file 'mscorlib.dll' in any of` 
+    - why: latest .net cli changed dnxcore50 -> netstandard ( `.NETStandardApp,Version=v1.5` )
+    - workaround: use `lkg` version
+    - affect: `latest`
 
 <a name="win-issues" />
 ### Known Windows issues
