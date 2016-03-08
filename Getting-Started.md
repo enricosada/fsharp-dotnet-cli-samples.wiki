@@ -9,8 +9,8 @@
 
 Install the .NET CLI from [http://dotnet.github.io/getting-started/](http://dotnet.github.io/getting-started/). This will install the latest version (nightly).
 
-**NOTE** Before you install, check if the latest binaries work with F#. Otherwise, download
- the last-known-good version.
+**NOTE** Before you install, **check if the latest binaries work with F# in [Status](Status). Otherwise, download
+ the last-known-good version**.
 
 After you install the tools, check if the .NET CLI works, by running:
 

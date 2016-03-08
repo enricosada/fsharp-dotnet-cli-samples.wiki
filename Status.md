@@ -10,11 +10,14 @@ works, the `lkg` should
 - Latest release ( `latest` )
 - Latest known good ( `lkg` ) dotnet cli with f# support working
 
+## Last known good version
+
 `lkg` is version `1.0.0.001494`
+
 
 | Alias      | Windows | Mac OS X	            | Ubuntu 14.04 |
 |------------|---------|------------------------|--------------| 
-| **latest** | OK      | KO                     | KO           |
+| **latest** | KO      | KO                     | KO           |
 | **lkg**    | OK      | OK (with <a href="#osx-issues">WORKAROUNDS</a>)  | KO           |
 
 
