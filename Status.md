@@ -17,7 +17,7 @@ works, the `lkg` should
 
 | Alias      | Windows | Mac OS X	            | Ubuntu 14.04 |
 |------------|---------|------------------------|--------------| 
-| **latest** | KO      | KO                     | KO           |
+| **latest** | OK      | OK                     | OK           |
 | **lkg**    | OK      | OK                     | OK           |
 
 
