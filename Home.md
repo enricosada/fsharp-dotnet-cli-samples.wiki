@@ -13,7 +13,7 @@ Last know good version:
 
 | Windows | Mac OSX | Ubuntu |
 |---------|---------|--------|
-| OK      | OK      | KO     |
+| OK      | OK      | OK     |
 
 more info about [Current Status](Status) of .NET CLI and F#
 
