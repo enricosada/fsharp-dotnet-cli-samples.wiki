@@ -17,7 +17,7 @@ works, the `lkg` should
 
 | Alias      | Windows | Mac OS X	            | Ubuntu 14.04 |
 |------------|---------|------------------------|--------------| 
-| **latest** | OK      | OK                     | OK           |
+| **latest** | KO      | KO                     | KO           |
 | **lkg**    | OK      | OK                     | OK           |
 
 
@@ -35,6 +35,10 @@ Last known good binaries:
 
 
 ## Common issues
+
+- `latest` doesnt work
+    - why: ref https://github.com/dotnet/cli/issues/2157
+    - workaround: none
 
 - pdb doesnt work (file exists but is empty):
     - why: portable pdb support is in progress in F#
