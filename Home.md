@@ -9,7 +9,7 @@ and details useful for F#, if someone want to try it before the docs are updated
 
 ## Current status of F# and .NET CLI
 
-Last know good version:
+Last know good version: `1.0.0-beta-002071`
 
 | Windows | Mac OSX | Ubuntu |
 |---------|---------|--------|
