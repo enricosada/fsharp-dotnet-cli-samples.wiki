@@ -15,10 +15,10 @@ works, the `lkg` should
 `lkg` is version `1.0.0-beta-002071`
 
 
-| Alias      | Windows | Mac OS X	            | Ubuntu 14.04 |
-|------------|---------|------------------------|--------------| 
-| **latest** | KO      | KO                     | KO           |
-| **lkg**    | OK      | OK                     | OK           |
+| Alias      | Windows               | Mac OS X	              | Ubuntu 14.04          |
+|------------|-----------------------|------------------------|-----------------------| 
+| **latest** | :x: KO                | :x: KO                 | :x: KO                |
+| **lkg**    | :white_check_mark: OK | :white_check_mark: OK  | :white_check_mark: OK |
 
 
 For latest binaries/installers, see [dotnet/cli README](https://github.com/dotnet/cli/blob/rel/1.0.0/README.md)
