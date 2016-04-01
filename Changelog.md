@@ -13,6 +13,7 @@ When latest works ok, it become a new lkg. Meanwhile it can or cannot work
 - use `dotnet-compile-fsc` tool to integrate .NET CLI and `fsc`.
     Previously the `compile-fsc` command was embedded inside `dotnet.exe`
 
+<a name="v1.0.0-beta-002071" />
 ### 1.0.0-beta-002071: Support netstandard, xplat
 
 The .NET CLI version now use semver (major.minor.patch-prerelease) instead of 4 numbers (A.B.C.D)
@@ -53,6 +54,7 @@ The `Microsoft.NETCore.App` package group the most used deps for an app
         - use `Microsoft.NETCore.App` deps by default
         - use `Fsharp.Core` to `1.0.0-alpha-160316`
 
+<a name="v1.0.0.001494" />
 ### 1.0.0.001494: First lkg
 
 - support win. osx/ubuntu with workarounds
