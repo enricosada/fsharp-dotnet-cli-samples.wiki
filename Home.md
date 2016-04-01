@@ -17,6 +17,8 @@ Last know good version: `1.0.0-beta-002071`
 
 more info about [Current Status](Status) of .NET CLI and F#
 
+A [Changelog](Changelog) for info
+
 ## How to start with .NET CLI
 
 1. Install .NET cli from http://dotnet.github.io/getting-started/
