@@ -11,9 +11,9 @@ and details useful for F#, if someone want to try it before the docs are updated
 
 Last know good version: `1.0.0-beta-002071`
 
-| Windows | Mac OSX | Ubuntu |
-|---------|---------|--------|
-| OK      | OK      | OK     |
+| Windows               | Mac OSX               | Ubuntu                |
+|-----------------------|-----------------------|-----------------------|
+| :white_check_mark: OK | :white_check_mark: OK | :white_check_mark: OK |
 
 more info about [Current Status](Status) of .NET CLI and F#
 
