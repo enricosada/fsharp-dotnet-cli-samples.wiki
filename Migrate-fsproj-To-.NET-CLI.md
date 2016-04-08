@@ -21,6 +21,10 @@ This project use [FsCheck](github.com/fscheck/FsCheck) as an example
 
 Other sources are:
 
+- [FsCheck .NET cli pr](https://github.com/fscheck/FsCheck/pull/212)
+
+Older migrations, using deprecated `dnxcore50` framework (but .NET Full => .NET Core errors are the same)
+
 - [Argu .NET cli pr](https://github.com/fsprojects/Argu/pull/47)
 - [Suave .NET cli pr](https://github.com/SuaveIO/suave/pull/395)
 - [fsproject/FsSrGen](github.com/fsprojects/FsSrGen)
@@ -33,14 +37,14 @@ The `project.json` it's parallel to .fsproj, you can add it without changing the
 #### Create the project.json is the same directory of fsproj
 
 1. cd in the `fsproj` directory
-1. exec `dotnet new --lang f#` to create a new project with `project.json` ( [10c2bcf](https://github.com/enricosada/Argu/commit/10c2bcfa3e284222761dbd63c0f893cdf65fc852) )
+1. exec `dotnet new --lang f#` to create a new project with `project.json` ( [37bbdcf](https://github.com/fscheck/FsCheck/pull/212/commits/37bbdcf28dba7c5d18f4e4a0ca52e2482810f47f) )
    
    Expected:
    ```
    Created new F# project in e:\github\FsCheck\src\FsCheck.
    ```
 
-1. Remove the generated file `Program.fs` (the main of console app) ( [b049191](https://github.com/enricosada/Argu/commit/b04919104d471d750bedb7fd7a22b85bd8d2119d) )
+1. Remove the generated file `Program.fs` (the main of console app) ( [781e72c](https://github.com/fscheck/FsCheck/pull/212/commits/781e72c8e4befb25efcd5baa5d7435aa388944f8) )
 
    Remove also the `"Program.fs",` from the property `compileFiles` in `project.json` 
 
@@ -49,13 +53,13 @@ The `project.json` it's parallel to .fsproj, you can add it without changing the
    - `Nuget.config` contains the dev nuget feed of .NET cli and F#
    - `project.json` the project file, like the old `.fsproj`
 
-1. If it's a library, remove the `"emitEntryPoint": true` from `project.json` ( [4eddc87](https://github.com/enricosada/Argu/commit/4eddc8761ad90c173a84dda77efb38e9ce8bc0a7) )
+1. If it's a library, remove the `"emitEntryPoint": true` from `project.json` ( [a762f8d](https://github.com/fscheck/FsCheck/pull/212/commits/a762f8dd4309a3f813a334f51c1b8bc1b68b0bea) )
 
    The `emitEntryPoint` property specify if a project is a console app (`true`) or a library (`false` or not specified)
 
 #### Add the source files in `project.json`
 
-Add all the files from fsproj inside the `compileFiles` property in `project.json` ( [e18c803](https://github.com/enricosada/Argu/commit/e18c8033cd0943723a8c8fd768846e9b6336bb85) )
+Add all the files from fsproj inside the `compileFiles` property in `project.json` ( [99de1c2](https://github.com/fscheck/FsCheck/pull/212/commits/99de1c29cf4c7e88796d130082aa7583f207baaf) )
 
 The source files are these with xml element `<Compile />` 
 
@@ -77,7 +81,7 @@ to property `compileFiles` in `project.json`
 
 Let's add back the .NET 4.6 references
 
-1. Move the `dependencies` property inside `netstandard1.5` ( [1f7426c](https://github.com/enricosada/Argu/commit/1f7426c36c1d0d1989d745a5d7701505334c5e7d) )
+1. Move the `dependencies` property inside `netstandard1.5` ( [a542f4f](https://github.com/fscheck/FsCheck/pull/212/commits/a542f4f4d2f42e61ff36e87565723507cac3a92f) )
 
    ```json
    "dependencies": {
@@ -111,7 +115,7 @@ Let's add back the .NET 4.6 references
    
    **NOTE** `project.json` doesnt support comments
    
-1. In `project.json` add `net46` inside `frameworks` ( [8fad2fa](https://github.com/enricosada/Argu/commit/8fad2fabd79a332a6d9439ac3ac803d5b29a09f6) )
+1. In `project.json` add `net46` inside `frameworks` ( [0cc9c8a](https://github.com/fscheck/FsCheck/pull/212/commits/0cc9c8ae6e48d6409510b844d81fb34023981135) )
 
    Now `frameworks` is like
    
@@ -121,7 +125,7 @@ Let's add back the .NET 4.6 references
        "netstandard1.5": {
    ```
 
-1. Add all framework (GAC) reference of the `.fsproj` to `project.json` ( [8754e3c](https://github.com/enricosada/Argu/commit/8754e3ca5d83af270b8b3ea592d15469d89af39e) )
+1. Add all framework (GAC) reference of the `.fsproj` to `project.json` ( [c9e8d64](https://github.com/fscheck/FsCheck/pull/212/commits/c9e8d64afdbb3cc705a093e6cc0d2b4c8d5f6038) )
 
    Only framework assemblies (no nugets)
    Except `mscorlib`, `FSharp.Core` add all `<Reference />` to `frameworkAssemblies` under `net46`
@@ -148,7 +152,7 @@ Let's add back the .NET 4.6 references
    }
    ```
    
-1. Add FSharp.Core and nuget packages ( [ab9efdd](https://github.com/enricosada/Argu/commit/ab9efdd24a3324ad07cfe08402856fcdd3e8968f) )
+1. Add FSharp.Core and nuget packages ( [84daf2f](https://github.com/fscheck/FsCheck/pull/212/commits/84daf2f4c3d1d8bdde83efb15249098041decdfd) )
 
    This example use the `FSharp.Core`  nuget package, not the GAC version
    You can use the GAC version inside `frameworkAssemblies`, but it's better use the nuget package
@@ -211,7 +215,7 @@ Let's add back the .NET 4.6 references
      Time elapsed 00:00:13.6352964
      ```
      
-   - add ignore of `project.lock.json` (in .gitignore), it should never go inside repository ( [ac92d72](https://github.com/enricosada/Argu/commit/ac92d726bbb9f55f4255f8b62e119b3a29e232b8) )
+   - add ignore of `project.lock.json` (in .gitignore), it should never go inside repository ( [4bfa34c](https://github.com/fscheck/FsCheck/pull/212/commits/4bfa34ca9e43639b87a6583380f88874558e50e2) )
      
    - Check if file `<projectdir>/bin/Debug/net46/<projectdirname>.dll` exists
    
@@ -229,9 +233,9 @@ It's not the full suite of test, only to check it's working
 
 1. Create in the parent directory a new directory `<projectname>.Dotnetcli.Tests`
 1. `cd` inside that directory
-1. `dotnet new --lang f#` to create the project ( [28c178f](https://github.com/enricosada/Argu/commit/28c178f2711e198bf77617714cde2af0bd0d652d) )
+1. `dotnet new --lang f#` to create the project ( [4409899](https://github.com/fscheck/FsCheck/pull/212/commits/4409899f925d5846e017bd67dbc231e493dd6562) )
 1. remove `dependencies` and change framework to `net46`
-1. Add a project reference to the project ( [9bc9161](https://github.com/enricosada/Argu/commit/9bc9161d5439196408a4c89591d0ae4d85e6769d) )
+1. Add a project reference to the project ( [0fd7fc1](https://github.com/fscheck/FsCheck/pull/212/commits/0fd7fc198571779ffa837d5d773321c5c96f64ab) )
 
    In the `project.json` of test project, add the reference to project (in the example is `FsCheck`)
    
@@ -279,14 +283,14 @@ It's not the full suite of test, only to check it's working
      [|"a"; "b"|]
      ```
    
-   - Add your specific tests ( [72b7e57](https://github.com/enricosada/Argu/commit/72b7e5742ce428fe6c25801f04e24be8d1f4fbc0) )
+   - Add your specific tests ( [303519c](https://github.com/fscheck/FsCheck/pull/212/commits/303519c727cb0483cd6419c00eb6ea86d458c908) )
    - Build and run the test project to check it's working
 
 <a name="add_netcore_target" />
 ## add NET Core framework
 
 1. Move back to the project directory
-1. **If Library**, fix in `project.json` the `dependencies` of .NET Core framework (`netstandard1.5` alias) ( [627ffce](https://github.com/enricosada/Argu/commit/627ffcec91a5f26325bdca28f123dc6565ff8b40) )
+1. **If Library**, fix in `project.json` the `dependencies` of .NET Core framework (`netstandard1.5` alias) ( [ec177ae](https://github.com/fscheck/FsCheck/pull/212/commits/ec177aeb1e67a3005389b309c630b1d3d0bae4dd) )
 
    Instead of `Microsoft.NETCore.App` use the `NETStandard.Library`
    
@@ -352,7 +356,7 @@ See more info in the [Migration-NETCore-Common-Issues](TODO)
       
       That mean you can change the version inside `project.json` to `4.0.1-rc2-23811` directly
 
-1. Fix all code errors
+1. Fix all code errors ( [e983b06](https://github.com/fscheck/FsCheck/pull/212/commits/e983b0609563ace31bd56aa7b83daf4148839ae8) )
 
    **NOTE** You can use compiler directive `NETSTANDARD1_5` to `#if` the code for framework `netstandard1.5`
    **NOTE** each framework define an upper case alias, so `net46` define `NET46` compiler directive
@@ -377,7 +381,7 @@ See more info in the [Migration-NETCore-Common-Issues](TODO)
 <a name="test_project_netcore" />
 ## add NET Core framework to test project
 
-1. Add `netstandard1.5` framework and `dependancies` ( [39f0a3a](https://github.com/fsprojects/Argu/commit/39f0a3ab30599ee4adf7ef2ad57157f3be937d45) )
+1. Add `netstandard1.5` framework and `dependancies` ( [5ce86a0](https://github.com/fscheck/FsCheck/pull/212/commits/5ce86a0601adf878b8a213fae918eb11c32e3ed4) )
 
    ```json
   "frameworks": {
