@@ -1,6 +1,6 @@
-The [.NET CLI](https://github.com/dotnet/cli/) beta it's in the `rel/1.0.0` branch
+The [.NET Core SDK](https://github.com/dotnet/cli/) beta it's in the `rel/1.0.0` branch
 
-The [.NET CLI README](https://github.com/dotnet/cli/blob/rel/1.0.0/README.md) show:
+The [.NET Core SDK README](https://github.com/dotnet/cli/blob/rel/1.0.0/README.md) show:
 - the repo build status for all the supported os
 - url for latest nightly binaries (zip and installers)
 
@@ -8,41 +8,31 @@ But green dotnet cli doesnt mean F# works, so if `latest` dotnet/cli doesnt
 works, the `lkg` should
 
 - Latest release ( `latest` )
-- Latest known good ( `lkg` ) dotnet cli with f# support working
+- Latest known good ( `lkg` ) dotnet core SDK with f# support working
 
 ## Last known good version
 
-`lkg` is version `1.0.0-beta-002071`
+`lkg` is version `1.0.0-preview1-002702` (the released `preview1` in http://dot.net )
+`latest` is preview2 (built from source of dotnet/cli repo)
 
+| Alias      | Windows               | Mac OS X	              | Ubuntu 14.04          | Docker                |
+|------------|-----------------------|------------------------|-----------------------|-----------------------| 
+| **lkg**    | :white_check_mark: OK | :white_check_mark: OK  | :white_check_mark: OK | :white_check_mark: OK |
+| **latest** | KO | KO | KO |
 
-| Alias      | Windows               | Mac OS X	              | Ubuntu 14.04          |
-|------------|-----------------------|------------------------|-----------------------| 
-| **latest** | :x: KO                | :x: KO                 | :x: KO                |
-| **lkg**    | :white_check_mark: OK | :white_check_mark: OK  | :white_check_mark: OK |
+For latest binaries/installers, see http://dot.net
 
-
-For latest binaries/installers, see [dotnet/cli README](https://github.com/dotnet/cli/blob/rel/1.0.0/README.md)
-
-To download a specific version, see <a href="#download-specific-version">How to download a specific .NET CLI version</a>
-
-Last known good binaries:
-
-| OS           | Binaries                  |
-|--------------|---------------------------|
-| Windows      | [.zip][winx64-lkg-zip]    |
-| Mac OS X     | [.tar.gz][osx-lkg-zip]    |
-| Ubuntu 14.04 | [.tar.gz][ubuntu-lkg-zip] |
-
+To download a specific version, see <a href="#download-specific-version">How to download a specific .NET Core SDK version</a>
 
 ## Common issues
 
 - `latest` doesnt work
-    - why: ref https://github.com/dotnet/cli/issues/2157
+    - why: ref https://github.com/dotnet/netcorecli-fsc/issues/12
     - workaround: none
 
-- pdb doesnt work (file exists but is empty):
-    - why: portable pdb support is in progress in F#
-    - workaround: none
+- pdb doesnt work (file exists but is empty or doesnt exists):
+    - why: portable pdb support is not enabled by default in F# project
+    - workaround: enabled portable pdb in project.json
     - affect: `lkg`, `latest`
 
 <a name="win-issues" />
@@ -70,19 +60,12 @@ The specific version url (both zip and installers) can be obtained replacing `La
 If the latest binaries url is
 
 ```
-https://dotnetcli.blob.core.windows.net/dotnet/beta/Binaries/Latest/dotnet-dev-ubuntu-x64.latest.tar.gz
+https://dotnetcli.blob.core.windows.net/dotnet/preview/Binaries/Latest/dotnet-dev-win-x64.latest.zip
 ```
 
-The `1.0.0-beta-002071` is:
+The `1.0.0-preview2-003119` is:
 
 ```
-https://dotnetcli.blob.core.windows.net/dotnet/beta/Binaries/1.0.0-beta-002071/dotnet-dev-ubuntu-x64.1.0.0-beta-002071.tar.gz
+https://dotnetcli.blob.core.windows.net/dotnet/preview/Binaries/1.0.0-preview2-003119/dotnet-dev-win-x64.1.0.0-preview2-003119.zip
 ```
-
-
-
-[winx64-lkg-zip]: https://dotnetcli.blob.core.windows.net/dotnet/beta/Binaries/1.0.0-beta-002071/dotnet-dev-win-x64.1.0.0-beta-002071.zip
-[osx-lkg-zip]: https://dotnetcli.blob.core.windows.net/dotnet/beta/Binaries/1.0.0-beta-002071/dotnet-dev-osx-x64.1.0.0-beta-002071.tar.gz
-[ubuntu-lkg-zip]: https://dotnetcli.blob.core.windows.net/dotnet/beta/Binaries/1.0.0-beta-002071/dotnet-dev-ubuntu-x64.1.0.0-beta-002071.tar.gz
-
 

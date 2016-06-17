@@ -1,3 +1,20 @@
+# OBSOLETE
+
+**DOESNT WORK WITH PREVIEW1 WITHOUT CHANGES, is not updated, but the procedure is the same**
+
+**SEE SUAVE AS EXAMPLE** 
+
+- Suave: https://github.com/SuaveIO/suave/
+- Suave .NET Core example: https://github.com/SuaveIO/Suave-CoreCLR-sample
+
+The idea is not to convert everything to project.json
+
+It's possibile to:
+
+- build .NET 4.0/mono package as usual (fake/paket/rake/msbuild)
+- build .NETStandard1.5 package with project.json and .NET Core SDK
+- add built .NETStandard1.5 to the original package with `dotnet mergenupkg` ( https://github.com/enricosada/dotnet-mergenupkg )
+
 ## Contents
 1. <a href="#fsproj_to_project_json">Convert existing fsproj to project.json</a>
 1. <a href="#test_project_net46">Create a test project to smoke check the library</a>

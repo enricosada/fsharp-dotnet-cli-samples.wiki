@@ -6,12 +6,25 @@ useful info for F# devs
 This changelog document important changes and a new version is added when for sure works
 `Latest` document WIP useful for f# devs coming next version
 
-### Latest: WIP
+### Latest: [WIP] preview2 in dotnet/cli repo
 
 When latest works ok, it become a new lkg. Meanwhile it can or cannot work
 
 - use `dotnet-compile-fsc` tool to integrate .NET CLI and `fsc`.
     Previously the `compile-fsc` command was embedded inside `dotnet.exe`
+
+<a name="v1.0.0-preview1-002702" />
+### 1.0.0-preview1-002702: [STABLE] Preview1 Support netstandard 1.5, xplat
+
+That's the released `preview1` in http://dot.net and works ootb with F#
+
+Notable features:
+
+- works on all supported os (win/osx/ubuntu/docker)
+- support `netstandard1.*` target framework
+- support `netcoreapp1.0`
+- dotnet sdk extensions work (tools)
+- portable pdb can be enabled from `project.json` 
 
 <a name="v1.0.0-beta-002071" />
 ### 1.0.0-beta-002071: Support netstandard, xplat
