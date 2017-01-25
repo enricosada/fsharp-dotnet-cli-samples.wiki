@@ -1,16 +1,12 @@
+
+
+
+# The repository and wiki has moved to https://github.com/dotnet/netcorecli-fsc/wiki/ 
+
+
+
+
 # F# and the .NET Core working together.
-
-
-
-
-
-*The repository and wiki is moved to https://github.com/dotnet/netcorecli-fsc/wiki/ *
-
-
-
-
-
-
 
 
 First a note:
