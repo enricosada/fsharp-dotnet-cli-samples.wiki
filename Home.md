@@ -1,5 +1,18 @@
 # F# and the .NET Core working together.
 
+
+
+
+
+**The repository and wiki is moved to https://github.com/dotnet/netcorecli-fsc/wiki/ **
+
+
+
+
+
+
+
+
 First a note:
 
 - .NET Core (coreclr, bcl) is in RC and near RTM 
