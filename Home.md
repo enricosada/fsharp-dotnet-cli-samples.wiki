@@ -4,7 +4,7 @@
 
 
 
-**The repository and wiki is moved to https://github.com/dotnet/netcorecli-fsc/wiki/ **
+*The repository and wiki is moved to https://github.com/dotnet/netcorecli-fsc/wiki/ *
 
 
 
